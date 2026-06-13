@@ -1,0 +1,40 @@
+# ===========================================================================
+# Prometheus scrape configuration for the Multi-Agent system
+# Placed at: docker/prometheus.yml
+# Mounted into the Prometheus container at /etc/prometheus/prometheus.yml
+# ===========================================================================
+
+global:
+  scrape_interval: 15s       # scrape every 15 seconds
+  evaluation_interval: 15s   # evaluate rules every 15 seconds
+  scrape_timeout: 10s
+
+# ===========================================================================
+# Scrape jobs
+# ===========================================================================
+
+scrape_configs:
+
+  # --------------------------------------------------------------------------
+  # Multi-Agent application metrics
+  # The app exposes Prometheus metrics on port 8001 at /metrics
+  # --------------------------------------------------------------------------
+  - job_name: "multi_agent_app"
+    static_configs:
+      - targets: ["app:8001"]
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  # --------------------------------------------------------------------------
+  # Prometheus self-monitoring
+  # --------------------------------------------------------------------------
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # --------------------------------------------------------------------------
+  # Redis exporter (optional — add redis_exporter service to compose if needed)
+  # --------------------------------------------------------------------------
+  # - job_name: "redis"
+  #   static_configs:
+  #     - targets: ["redis_exporter:9121"]
