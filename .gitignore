@@ -1,0 +1,51 @@
+# ============================================================
+# IMPORTANT: Never commit real credentials
+# Fill credentials.env locally but never push it with real keys
+# ============================================================
+credentials.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# FAISS index (generated at runtime)
+faiss_index/
+
+# Chroma DB (if switched)
+chroma_db/
+
+# Pytest cache
+.pytest_cache/
+.cache/
+
+# Coverage reports
+htmlcov/
+.coverage
+coverage.xml
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes (never commit)
+redis_data/
+prometheus_data/
+grafana_data/
